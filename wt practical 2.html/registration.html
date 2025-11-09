@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Registration</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #f7f7f7;
+      padding: 30px;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+    }
+    input {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      width: 100%;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+  <script>
+    function saveData(event) {
+      event.preventDefault(); // stop normal form submit
+
+      // take input values
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+
+      // store in object
+      let user = { name, email, password };
+
+      // get previous users from local storage
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+
+      // add new user
+      users.push(user);
+
+      // save back to localStorage
+      localStorage.setItem("users", JSON.stringify(users));
+
+      // --- simulate AJAX POST method ---
+      let xhr = new XMLHttpRequest();
+      xhr.open("POST", "list.html", true);
+      xhr.setRequestHeader("Content-Type", "application/json");
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+          console.log("Data sent via AJAX POST simulation");
+        }
+      };
+      xhr.send(JSON.stringify(user));
+
+      alert("Registration Successful!");
+      window.location.href = "list.html"; // redirect
+    }
+  </script>
+</head>
+<body>
+  <h2 style="text-align:center;">User Registration</h2>
+  <form onsubmit="saveData(event)">
+    <label>Full Name</label>
+    <input type="text" id="name" required>
+
+    <label>Email</label>
+    <input type="email" id="email" required>
+
+    <label>Password</label>
+    <input type="password" id="password" required>
+
+    <button type="submit">Register</button>
+  </form>
+</body>
+</html>
